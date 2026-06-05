@@ -1,0 +1,19 @@
+# Backend
+backend/target/
+backend/*.log
+backend/src/main/resources/firebase-service-account.json
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db

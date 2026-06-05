@@ -1,0 +1,70 @@
+<section class="login-wrapper">
+  <div class="overlay">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="con">
+
+        <header class="head-form">
+          <h2>Log In</h2>
+          <p>Login here using your email and password</p>
+        </header>
+
+        <div class="field-set">
+
+          <div class="input-group">
+            <span class="input-item">
+              <i class="fa fa-user-circle"></i>
+            </span>
+
+            <input
+              class="form-input"
+              type="email"
+              placeholder="Email"
+              formControlName="email"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <span class="input-item">
+              <i class="fa fa-key"></i>
+            </span>
+
+            <input
+              class="form-input password-input"
+              [type]="showPassword ? 'text' : 'password'"
+              placeholder="Password"
+              formControlName="password"
+              required
+            />
+
+            <span class="eye-wrapper" role="button" tabindex="0" (click)="togglePassword()">
+              <i
+                class="fa"
+                [class.fa-eye]="!showPassword"
+                [class.fa-eye-slash]="showPassword">
+              </i>
+            </span>
+          </div>
+
+          <p class="error" *ngIf="error">{{ error }}</p>
+
+          <button class="log-in" type="submit" [disabled]="form.invalid">
+            Log In
+          </button>
+        </div>
+
+        <div class="other">
+          <button class="btn submits frgt-pass" type="button">
+            Forgot Password
+          </button>
+
+          <button class="btn submits sign-up" type="button" routerLink="/register">
+            Sign Up
+            <i class="fa fa-user-plus"></i>
+          </button>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</section>

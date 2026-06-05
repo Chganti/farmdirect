@@ -1,0 +1,95 @@
+<div class="dashboard-page">
+  <div class="dashboard-header">
+    <div class="dashboard-welcome">
+      <h1>My Dashboard</h1>
+      <p>Welcome back, <strong>{{ auth.currentUser()?.name }}</strong> 👋</p>
+    </div>
+    <a routerLink="/home" class="btn-primary">🛒 Browse Crops</a>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <span class="stat-box-icon">📦</span>
+      <div>
+        <p class="stat-box-num">{{ totalOrders() }}</p>
+        <p class="stat-box-label">Total Orders</p>
+      </div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-box-icon">💰</span>
+      <div>
+        <p class="stat-box-num">₹{{ totalSpent() | number:'1.0-0' }}</p>
+        <p class="stat-box-label">Total Spent</p>
+      </div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-box-icon">🚚</span>
+      <div>
+        <p class="stat-box-num">{{ activeOrders() }}</p>
+        <p class="stat-box-label">Active Orders</p>
+      </div>
+    </div>
+    <div class="stat-box">
+      <span class="stat-box-icon">🛒</span>
+      <div>
+        <p class="stat-box-num">{{ cart.count() }}</p>
+        <p class="stat-box-label">Items in Cart</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions">
+    <a routerLink="/home" class="quick-card">
+      <span class="quick-icon">🌾</span>
+      <span>Browse Crops</span>
+    </a>
+    <a routerLink="/customer/cart" class="quick-card">
+      <span class="quick-icon">🛒</span>
+      <span>View Cart ({{ cart.count() }})</span>
+    </a>
+    <a routerLink="/customer/orders" class="quick-card">
+      <span class="quick-icon">📦</span>
+      <span>My Orders</span>
+    </a>
+  </div>
+
+  <!-- Recent Orders -->
+  <section class="dashboard-section">
+    <div class="section-head">
+      <h2>Recent Orders</h2>
+      <a routerLink="/customer/orders" class="link-btn">View All</a>
+    </div>
+
+    <div class="orders-list" *ngIf="orders().length > 0">
+      <div class="order-card" *ngFor="let order of orders().slice(0, 3)">
+        <div class="order-card-header">
+          <div>
+            <span class="order-id">#{{ order.id }}</span>
+            <span class="order-date">{{ order.createdAt | date:'mediumDate' }}</span>
+          </div>
+          <span [class]="'order-badge order-' + order.status.toLowerCase()">
+            {{ order.status }}
+          </span>
+        </div>
+        <div class="order-items-preview">
+          <span *ngFor="let item of order.items.slice(0, 2)" class="order-item-tag">
+            {{ item.cropName }} ({{ item.quantityKg }}kg)
+          </span>
+          <span *ngIf="order.items.length > 2" class="order-item-more">
+            +{{ order.items.length - 2 }} more
+          </span>
+        </div>
+        <div class="order-card-footer">
+          <span class="order-total">₹{{ order.totalPrice | number:'1.2-2' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-section" *ngIf="orders().length === 0">
+      <span class="empty-icon">📦</span>
+      <p>No orders yet</p>
+      <a routerLink="/home" class="btn-primary">Start Shopping</a>
+    </div>
+  </section>
+</div>

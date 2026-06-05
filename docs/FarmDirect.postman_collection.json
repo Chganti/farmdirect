@@ -1,0 +1,222 @@
+{
+  "info": {
+    "name": "FarmDirect API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080/api" },
+    { "key": "admin_token", "value": "" },
+    { "key": "farmer_token", "value": "" },
+    { "key": "customer_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Farmer",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"name\":\"Test Farmer\",\"email\":\"farmer@test.com\",\"password\":\"Farmer@123!\",\"role\":\"FARMER\",\"phone\":\"9876543210\",\"address\":\"Nashik, Maharashtra\"}" }
+          }
+        },
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"name\":\"Test Customer\",\"email\":\"customer@test.com\",\"password\":\"Customer@123!\",\"role\":\"CUSTOMER\"}" }
+          }
+        },
+        {
+          "name": "Login Admin",
+          "event": [{ "listen": "test", "script": { "exec": ["const r = pm.response.json(); if(r.success) pm.collectionVariables.set('admin_token', r.data.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"admin@farmdirect.com\",\"password\":\"Admin@123!\"}" }
+          }
+        },
+        {
+          "name": "Login Farmer",
+          "event": [{ "listen": "test", "script": { "exec": ["const r = pm.response.json(); if(r.success) pm.collectionVariables.set('farmer_token', r.data.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"farmer@test.com\",\"password\":\"Farmer@123!\"}" }
+          }
+        },
+        {
+          "name": "Login Customer",
+          "event": [{ "listen": "test", "script": { "exec": ["const r = pm.response.json(); if(r.success) pm.collectionVariables.set('customer_token', r.data.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"customer@test.com\",\"password\":\"Customer@123!\"}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crops - Public",
+      "item": [
+        {
+          "name": "Browse Crops",
+          "request": { "method": "GET", "url": "{{base_url}}/crops?page=0&size=12&sortBy=createdAt&sortDir=desc" }
+        },
+        {
+          "name": "Search Vegetables",
+          "request": { "method": "GET", "url": "{{base_url}}/crops?category=VEGETABLES&search=tomato" }
+        },
+        {
+          "name": "Get Crop By ID",
+          "request": { "method": "GET", "url": "{{base_url}}/crops/1" }
+        },
+        {
+          "name": "Get Crop Reviews",
+          "request": { "method": "GET", "url": "{{base_url}}/crops/1/reviews" }
+        }
+      ]
+    },
+    {
+      "name": "Farmer",
+      "item": [
+        {
+          "name": "List My Crops",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/farmer/crops",
+            "header": [{ "key": "Authorization", "value": "Bearer {{farmer_token}}" }]
+          }
+        },
+        {
+          "name": "Create Crop",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/farmer/crops",
+            "header": [{ "key": "Authorization", "value": "Bearer {{farmer_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"name\":\"Fresh Tomatoes\",\"category\":\"VEGETABLES\",\"pricePerKg\":45.00,\"quantityKg\":200,\"location\":\"Nashik, Maharashtra\",\"harvestDate\":\"2024-12-20\",\"description\":\"Organically grown, pesticide-free tomatoes\"}" }
+          }
+        },
+        {
+          "name": "Update Crop",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/farmer/crops/1",
+            "header": [{ "key": "Authorization", "value": "Bearer {{farmer_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"name\":\"Fresh Tomatoes\",\"category\":\"VEGETABLES\",\"pricePerKg\":50.00,\"quantityKg\":180,\"location\":\"Nashik, Maharashtra\",\"harvestDate\":\"2024-12-20\"}" }
+          }
+        },
+        {
+          "name": "My Orders",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/farmer/orders",
+            "header": [{ "key": "Authorization", "value": "Bearer {{farmer_token}}" }]
+          }
+        },
+        {
+          "name": "Update Order Status",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/farmer/orders/1/status",
+            "header": [{ "key": "Authorization", "value": "Bearer {{farmer_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"status\":\"SHIPPED\"}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer",
+      "item": [
+        {
+          "name": "Add to Cart",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/customer/cart",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"cropId\":1,\"quantityKg\":5}" }
+          }
+        },
+        {
+          "name": "View Cart",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/customer/cart",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }]
+          }
+        },
+        {
+          "name": "Place Order",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/customer/orders",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"items\":[{\"cropId\":1,\"quantityKg\":5}],\"deliveryAddress\":\"42 MG Road, Bangalore, Karnataka 560001\",\"notes\":\"Call before delivery\"}" }
+          }
+        },
+        {
+          "name": "My Orders",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/customer/orders",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }]
+          }
+        },
+        {
+          "name": "Post Review",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/crops/1/reviews",
+            "header": [{ "key": "Authorization", "value": "Bearer {{customer_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"rating\":5,\"comment\":\"Excellent quality, very fresh!\"}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/admin/users?page=0&size=20",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }]
+          }
+        },
+        {
+          "name": "Approve Farmer",
+          "request": {
+            "method": "PATCH",
+            "url": "{{base_url}}/admin/users/2/status",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"status\":\"ACTIVE\"}" }
+          }
+        },
+        {
+          "name": "Get Analytics",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/admin/analytics",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }]
+          }
+        },
+        {
+          "name": "All Orders",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/admin/orders?page=0&size=20",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }]
+          }
+        }
+      ]
+    }
+  ]
+}

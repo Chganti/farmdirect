@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: farmdirect-api
+  datasource:
+    url: jdbc:mysql://localhost:3306/farmdirect?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password: Vardhan@36
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  jwt:
+    secret: "QmVzdEZhcm1EaXJlY3RTZWNyZXRLZXlGb3JKd3QyNTZCaXRzQmVzdEZhcm1EaXJlY3RTZWNyZXRLZXk="
+    expiration-ms: 86400000
+
+cors:
+  allowed-origins: "http://localhost:4200"
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
